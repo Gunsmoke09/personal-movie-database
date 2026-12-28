@@ -1,0 +1,12 @@
+# Serves the built client and proxies the API, all on one HTTPS domain.
+movies.example.com {
+    handle /api/* {
+        reverse_proxy localhost:4000
+    }
+
+    handle {
+        root * /var/www/personal-movie-database
+        try_files {path} /index.html
+        file_server
+    }
+}
